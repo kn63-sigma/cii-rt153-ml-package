@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master", "feat/*", "fix/*", "docs/*"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.11
+        run: uv python install 3.11
+
+      - name: Install dependencies in clean environment
+        run: uv sync --extra dev
+
+      - name: Run Ruff linter
+        run: uv run ruff check src tests
+
+      - name: Run Pytest unit test suite
+        run: uv run pytest -v
+
+      - name: Execute teaching notebooks (when present)
+        run: |
+          if ls examples/*.ipynb 1> /dev/null 2>&1; then
+            uv run jupyter nbconvert --to notebook --execute --inplace examples/*.ipynb
+          else
+            echo "No notebooks found yet; skipping execution check."
+          fi

@@ -1,11 +1,14 @@
-"""From-scratch machine learning library for CII RT-153 analytics."""
+"""CII RT-153 Machine Learning Library."""
 
-from project_package.linear_models import LinearRegression, LogisticRegression
-from project_package.neighbors import KNeighborsClassifier, KNeighborsRegressor
+from .linear_models import LinearRegression, LogisticRegression
+from .neighbors import KNeighborsClassifier, KNeighborsRegressor
+from .neural_networks import MLPClassifier, MLPRegressor
 
 __all__ = [
+    "KNeighborsClassifier",
+    "KNeighborsRegressor",
     "LinearRegression",
     "LogisticRegression",
-    "KNeighborsRegressor",
-    "KNeighborsClassifier",
+    "MLPClassifier",
+    "MLPRegressor",
 ]

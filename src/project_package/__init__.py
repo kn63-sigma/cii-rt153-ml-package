@@ -9,16 +9,20 @@ from .trees import (
     RandomForestClassifier,
     RandomForestRegressor,
 )
+from .unsupervised import DBSCAN, PCA, KMeans
 
 __all__ = [
+    "DBSCAN",
     "DecisionTreeClassifier",
     "DecisionTreeRegressor",
+    "KMeans",
     "KNeighborsClassifier",
     "KNeighborsRegressor",
     "LinearRegression",
     "LogisticRegression",
     "MLPClassifier",
     "MLPRegressor",
+    "PCA",
     "RandomForestClassifier",
     "RandomForestRegressor",
 ]
